@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Fingerprints</string>
+    <string name="language_title">Язык</string>
+    <string name="lang_system">Системный язык</string>
+    <string name="lang_en">Английский</string>
+    <string name="lang_ru">Русский</string>
+    <string name="scanner_optical">Оптический сканер</string>
+    <string name="scanner_ultrasonic">Ультразвуковой сканер</string>
+    <string name="service_enabled">Служба оверлея активна</string>
+    <string name="service_disabled">Включите службу в спецвозможностях</string>
+</resources>

@@ -240,7 +240,7 @@ public class MainActivity extends Activity {
         appTitle.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
 
         TextView tgLink = new TextView(this);
-        tgLink.setText("Автор и отзывы: @petrovskiytechh");
+        tgLink.setText(tr("Автор и отзывы: @petrovskiytechh", "Author & feedback: @petrovskiytechh"));
         tgLink.setTextColor(colPrimary);
         tgLink.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
         tgLink.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
@@ -255,6 +255,26 @@ public class MainActivity extends Activity {
         statusBadge.setPadding(dp(11), dp(5), dp(11), dp(5));
 
         headerRow.addView(titleBox);
+        Button langBtn = new Button(this);
+        langBtn.setText("Language");
+        langBtn.setAllCaps(false);
+        langBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+        langBtn.setTextColor(colOnSecondaryContainer);
+        langBtn.setBackground(createRoundedBg(colSecondaryContainer, dp(12), 0, 0));
+        langBtn.setPadding(dp(10), dp(4), dp(10), dp(4));
+        langBtn.setMinWidth(0);
+        langBtn.setMinimumWidth(0);
+        langBtn.setMinHeight(0);
+        langBtn.setMinimumHeight(0);
+        langBtn.setStateListAnimator(null);
+        langBtn.setOnClickListener(v -> openLanguagePicker());
+
+        LinearLayout.LayoutParams langLp = new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        langLp.rightMargin = dp(8);
+        headerRow.addView(langBtn, langLp);
         headerRow.addView(statusBadge);
 
         LinearLayout.LayoutParams hrLp = new LinearLayout.LayoutParams(
@@ -271,17 +291,17 @@ public class MainActivity extends Activity {
         chipRow.setOrientation(LinearLayout.HORIZONTAL);
 
         String[] names = new String[] {
-            "Совместная",
-            "Во весь экран",
-            "Рябь воды",
-            "Кристалл",
-            "Огонь",
-            "Ветер",
-            "Гравитация",
-            "Молния",
-            "Эмодзи 👻",
-            "Пружина",
-            "Иней"
+            tr("Совместная", "Combined"),
+            tr("Во весь экран", "Full screen"),
+            tr("Рябь воды", "Water ripple"),
+            tr("Кристалл", "Crystal"),
+            tr("Огонь", "Fire"),
+            tr("Ветер", "Wind"),
+            tr("Гравитация", "Gravity"),
+            tr("Молния", "Lightning"),
+            tr("Эмодзи 👻", "Emoji 👻"),
+            tr("Пружина", "Spring"),
+            tr("Иней", "Frost")
         };
 
         modeChips.clear();
@@ -307,7 +327,7 @@ public class MainActivity extends Activity {
         LinearLayout iconSliderHeader = new LinearLayout(this);
         iconSliderHeader.setOrientation(LinearLayout.HORIZONTAL);
         TextView iconSizeTitle = new TextView(this);
-        iconSizeTitle.setText("Размер значка / GIF");
+        iconSizeTitle.setText(tr("Размер значка / GIF", "Icon / GIF size"));
         iconSizeTitle.setTextColor(colOnSurface);
         iconSizeTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         iconSizeTitle.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
@@ -352,7 +372,7 @@ public class MainActivity extends Activity {
         LinearLayout effectSliderHeader = new LinearLayout(this);
         effectSliderHeader.setOrientation(LinearLayout.HORIZONTAL);
         TextView effectSizeTitle = new TextView(this);
-        effectSizeTitle.setText("Размер эффекта волны");
+        effectSizeTitle.setText(tr("Размер эффекта волны", "Ripple effect size"));
         effectSizeTitle.setTextColor(colOnSurface);
         effectSizeTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         effectSizeTitle.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
@@ -398,21 +418,21 @@ public class MainActivity extends Activity {
         actionRow1.setOrientation(LinearLayout.HORIZONTAL);
         actionRow1.setPadding(0, dp(3), 0, dp(3));
 
-        Button autoCalibBtn = createPillButton("Автопозиция", colSecondaryContainer, colOnSecondaryContainer, false);
+        Button autoCalibBtn = createPillButton(tr("Автопозиция", "Auto position"), colSecondaryContainer, colOnSecondaryContainer, false);
         autoCalibBtn.setOnClickListener(v -> {
             Intent pick = new Intent(Intent.ACTION_GET_CONTENT);
             pick.setType("image/*");
             startActivityForResult(Intent.createChooser(pick, "Выбери скриншот локскрина"), REQ_PICK_SCREENSHOT);
         });
 
-        Button pickWpBtn = createPillButton("Обои", colSecondaryContainer, colOnSecondaryContainer, false);
+        Button pickWpBtn = createPillButton(tr("Обои", "Wallpaper"), colSecondaryContainer, colOnSecondaryContainer, false);
         pickWpBtn.setOnClickListener(v -> {
             Intent pick = new Intent(Intent.ACTION_GET_CONTENT);
             pick.setType("image/*");
             startActivityForResult(Intent.createChooser(pick, "Выбери обои локскрина"), REQ_PICK_WALLPAPER);
         });
 
-        Button guideBtn = createPillButton("Инструкция", colSecondaryContainer, colOnSecondaryContainer, false);
+        Button guideBtn = createPillButton(tr("Инструкция", "Guide"), colSecondaryContainer, colOnSecondaryContainer, false);
         guideBtn.setOnClickListener(v -> showInstructionDialog());
 
         LinearLayout.LayoutParams r1Lp1 = new LinearLayout.LayoutParams(0, dp(36), 1.15f);
@@ -432,13 +452,13 @@ public class MainActivity extends Activity {
         actionRow2.setOrientation(LinearLayout.HORIZONTAL);
         actionRow2.setPadding(0, dp(3), 0, dp(3));
 
-        Button iconBtn = createPillButton("Значок", colSecondaryContainer, colOnSecondaryContainer, false);
+        Button iconBtn = createPillButton(tr("Значок", "Icon"), colSecondaryContainer, colOnSecondaryContainer, false);
         iconBtn.setOnClickListener(v -> showIconPickerDialog());
 
-        Button emojiBtn = createPillButton("Эмодзи", colSecondaryContainer, colOnSecondaryContainer, false);
+        Button emojiBtn = createPillButton(tr("Эмодзи", "Emoji"), colSecondaryContainer, colOnSecondaryContainer, false);
         emojiBtn.setOnClickListener(v -> showEmojiBurstDialog());
 
-        enableBtn = createPillButton("Включить службу", colPrimary, colOnPrimary, true);
+        enableBtn = createPillButton(tr("Включить службу", "Enable service"), colPrimary, colOnPrimary, true);
         enableBtn.setOnClickListener(v -> {
             savePrefs();
             try {
@@ -499,14 +519,14 @@ public class MainActivity extends Activity {
         scannerHeaderRow.setGravity(Gravity.CENTER_VERTICAL);
 
         TextView scannerTitle = new TextView(this);
-        scannerTitle.setText("Сканер: " + (curScanner == 1 ? "Ультразвук" : "Оптика"));
+        scannerTitle.setText(tr(tr("Сканер: ", "Scanner: "), "Scanner: ") + (curScanner == 1 ? tr(tr("Ультразвук", "Ultrasonic"), "Ultrasonic") : tr(tr("Оптика", "Optical"), "Optical")));
         scannerTitle.setTextColor(colPrimary);
         scannerTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         scannerTitle.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         scannerTitle.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
         TextView speedText = new TextView(this);
-        speedText.setText("Скорость: " + String.format(java.util.Locale.US, "%.1fx", curSpeed / 100f));
+        speedText.setText(tr(tr("Скорость: ", "Speed: "), "Speed: ") + String.format(java.util.Locale.US, "%.1fx", curSpeed / 100f));
         speedText.setTextColor(colOnSurface);
         speedText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         speedText.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
@@ -519,20 +539,20 @@ public class MainActivity extends Activity {
         scannerBtnRow.setOrientation(LinearLayout.HORIZONTAL);
         scannerBtnRow.setPadding(0, dp(6), 0, dp(6));
 
-        Button btnUlt = createPillButton(curScanner == 1 ? "✓ Ультразвук" : "Ультразвук",
+        Button btnUlt = createPillButton(curScanner == 1 ? "✓ Ультразвук" : tr("Ультразвук", "Ultrasonic"),
             curScanner == 1 ? colPrimary : colSecondaryContainer,
             curScanner == 1 ? colOnPrimary : colOnSecondaryContainer,
             curScanner == 1);
-        Button btnOpt = createPillButton(curScanner == 0 ? "✓ Оптика" : "Оптика",
+        Button btnOpt = createPillButton(curScanner == 0 ? "✓ Оптика" : tr("Оптика", "Optical"),
             curScanner == 0 ? colPrimary : colSecondaryContainer,
             curScanner == 0 ? colOnPrimary : colOnSecondaryContainer,
             curScanner == 0);
 
         btnUlt.setOnClickListener(v -> {
             fpSp.edit().putInt("scanner_type", 1).apply();
-            scannerTitle.setText("Сканер: Ультразвук");
-            btnUlt.setText("✓ Ультразвук");
-            btnOpt.setText("Оптика");
+            scannerTitle.setText(tr("Сканер: Ультразвук", "Scanner: Ultrasonic"));
+            btnUlt.setText(tr("✓ Ультразвук", "✓ Ultrasonic"));
+            btnOpt.setText(tr(tr("Оптика", "Optical"), "Optical"));
             btnUlt.setBackground(createRoundedBg(colPrimary, dp(20), 0, 0));
             btnUlt.setTextColor(colOnPrimary);
             btnOpt.setBackground(createRoundedBg(colSecondaryContainer, dp(20), 0, 0));
@@ -542,9 +562,9 @@ public class MainActivity extends Activity {
 
         btnOpt.setOnClickListener(v -> {
             fpSp.edit().putInt("scanner_type", 0).apply();
-            scannerTitle.setText("Сканер: Оптика");
-            btnOpt.setText("✓ Оптика");
-            btnUlt.setText("Ультразвук");
+            scannerTitle.setText(tr("Сканер: Оптика", "Scanner: Optical"));
+            btnOpt.setText(tr("✓ Оптика", "✓ Optical"));
+            btnUlt.setText(tr(tr("Ультразвук", "Ultrasonic"), "Ultrasonic"));
             btnOpt.setBackground(createRoundedBg(colPrimary, dp(20), 0, 0));
             btnOpt.setTextColor(colOnPrimary);
             btnUlt.setBackground(createRoundedBg(colSecondaryContainer, dp(20), 0, 0));
@@ -569,7 +589,7 @@ public class MainActivity extends Activity {
             @Override public void onProgressChanged(SeekBar s, int p, boolean fromUser) {
                 int pct = ((50 + p) / 5) * 5;
                 fpSp.edit().putInt("anim_speed_pct", pct).apply();
-                speedText.setText("Скорость: " + String.format(java.util.Locale.US, "%.1fx", pct / 100f));
+                speedText.setText(tr(tr("Скорость: ", "Speed: "), "Speed: ") + String.format(java.util.Locale.US, "%.1fx", pct / 100f));
                 previewDropView.setAnimSpeedMultiplier(pct / 100f);
             }
             @Override public void onStartTrackingTouch(SeekBar s) {}
@@ -577,7 +597,7 @@ public class MainActivity extends Activity {
                 int saved = fpSp.getInt("anim_speed_pct", 100);
                 previewDropView.setAnimSpeedMultiplier(saved / 100f);
                 previewDropView.triggerDrop(null);
-                Toast.makeText(MainActivity.this, "Скорость: " + String.format(java.util.Locale.US, "%.1fx", saved / 100f), Toast.LENGTH_SHORT).show();
+                Toast.makeText(MainActivity.this, tr("Скорость: ", "Speed: ") + String.format(java.util.Locale.US, "%.1fx", saved / 100f), Toast.LENGTH_SHORT).show();
             }
         });
         bottomPanel.addView(speedSlider, new LinearLayout.LayoutParams(
@@ -609,7 +629,7 @@ public class MainActivity extends Activity {
         dialogBox.setPadding(dp(20), dp(14), dp(20), dp(6));
 
         TextView trailLabel = new TextView(this);
-        trailLabel.setText("Траектория частиц:");
+        trailLabel.setText(tr(tr("Траектория частиц:", "Particle trail:"), "Particle trail:"));
         trailLabel.setTextColor(colOnSurfaceVariant);
         trailLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
 
@@ -618,7 +638,7 @@ public class MainActivity extends Activity {
         trailRow.setOrientation(LinearLayout.HORIZONTAL);
         trailRow.setPadding(0, dp(6), 0, dp(12));
 
-        String[] trailNames = new String[] { "Веер", "Вихрь", "Подъём" };
+        String[] trailNames = new String[] { tr("Веер", "Fan"), tr("Вихрь", "Vortex"), tr("Подъём", "Rise") };
         final TextView[] trailBtns = new TextView[3];
         for (int i = 0; i < 3; i++) {
             final int idx = i;
@@ -654,7 +674,7 @@ public class MainActivity extends Activity {
         }
 
         TextView presetLabel = new TextView(this);
-        presetLabel.setText("Готовые наборы:");
+        presetLabel.setText(tr(tr("Готовые наборы:", "Presets:"), "Presets:"));
         presetLabel.setTextColor(colOnSurfaceVariant);
         presetLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
 
@@ -696,7 +716,7 @@ public class MainActivity extends Activity {
         new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
             .setTitle("Настройка режима «Эмодзи»")
             .setView(dialogBox)
-            .setPositiveButton("Применить", (d, w) -> {
+            .setPositiveButton(tr("Применить", "Apply"), (d, w) -> {
                 String val = input.getText().toString().trim();
                 if (val.isEmpty()) val = LiquidDropView.DEFAULT_EMOJI_SET;
                 emojiBurstSet = val;
@@ -709,7 +729,7 @@ public class MainActivity extends Activity {
                 previewDropView.triggerDrop(null);
                 savePrefs();
             })
-            .setNeutralButton("Сток (👻 ✨)", (d, w) -> {
+            .setNeutralButton(tr("Сток (👻 ✨)", "Default (👻 ✨)"), (d, w) -> {
                 emojiBurstSet = LiquidDropView.DEFAULT_EMOJI_SET;
                 emojiTrail = LiquidDropView.EMOJI_TRAIL_FAN;
                 animMode = LiquidDropView.MODE_EMOJI;
@@ -720,7 +740,7 @@ public class MainActivity extends Activity {
                 previewDropView.triggerDrop(null);
                 savePrefs();
             })
-            .setNegativeButton("Отмена", null)
+            .setNegativeButton(tr("Отмена", "Cancel"), null)
             .show();
     }
 
@@ -771,7 +791,7 @@ public class MainActivity extends Activity {
         new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
             .setTitle("📖 Инструкция по настройке")
             .setView(content)
-            .setPositiveButton("Всё понятно", null)
+            .setPositiveButton(tr("Всё понятно", "Got it"), null)
             .show();
     }
 
@@ -780,7 +800,7 @@ public class MainActivity extends Activity {
             .setTitle("Спасибо за установку!")
             .setMessage("Заглядывай в мой Telegram-канал @petrovskiytechh — там можно оставить отзыв, предложить новые анимации или просто поблагодарить.")
             .setPositiveButton("Открыть @petrovskiytechh", (d, w) -> openTelegramChannel())
-            .setNegativeButton("Позже", null)
+            .setNegativeButton(tr("Позже", "Later"), null)
             .show();
     }
 
@@ -827,7 +847,7 @@ public class MainActivity extends Activity {
         new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
             .setTitle("Введи символ или эмодзи")
             .setView(input)
-            .setPositiveButton("Применить", (d, w) -> {
+            .setPositiveButton(tr("Применить", "Apply"), (d, w) -> {
                 String val = input.getText().toString().trim();
                 if (!val.isEmpty()) {
                     customSymbol = val;
@@ -837,7 +857,7 @@ public class MainActivity extends Activity {
                     Toast.makeText(this, "Символ сохранён (перевключи службу)", Toast.LENGTH_SHORT).show();
                 }
             })
-            .setNegativeButton("Отмена", null)
+            .setNegativeButton(tr("Отмена", "Cancel"), null)
             .show();
     }
 
@@ -942,17 +962,17 @@ public class MainActivity extends Activity {
             boolean active = isAccessibilityServiceEnabled();
             if (statusBadge != null) {
                 if (active) {
-                    statusBadge.setText("Служба активна");
+                    statusBadge.setText(tr(tr("Служба активна", "Service active"), "Service active"));
                     statusBadge.setTextColor(Color.parseColor("#A6F7BD"));
                     statusBadge.setBackground(createRoundedBg(Color.parseColor("#1B3B28"), dp(12), 0, 0));
                 } else {
-                    statusBadge.setText("Служба отключена");
+                    statusBadge.setText(tr(tr("Служба отключена", "Service off"), "Service off"));
                     statusBadge.setTextColor(Color.parseColor("#FFB4AB"));
                     statusBadge.setBackground(createRoundedBg(Color.parseColor("#411D1B"), dp(12), 0, 0));
                 }
             }
             if (enableBtn != null) {
-                enableBtn.setText(active ? "Обновить службу" : "Включить службу");
+                enableBtn.setText(active ? tr(tr("Обновить службу", "Refresh service"), "Refresh service") : tr(tr("Включить службу", "Enable service"), "Enable service"));
             }
         } catch (Throwable ignored) {}
     }
@@ -1233,4 +1253,23 @@ public class MainActivity extends Activity {
     }
 
 
+    private boolean isRussianUi() {
+        String saved = LocaleManager.getSavedLanguage(this);
+        if (LocaleManager.LANG_RU.equals(saved)) return true;
+        if (LocaleManager.LANG_EN.equals(saved)) return false;
+        java.util.Locale loc = LocaleManager.resolveLocale(saved);
+        return loc != null && "ru".equalsIgnoreCase(loc.getLanguage());
+    }
+
+    private String tr(String ru, String en) {
+        return isRussianUi() ? ru : en;
+    }
+    @Override
+    protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(LocaleManager.applyLocale(base));
+    }
+
+    public void openLanguagePicker() {
+        LanguagePickerHelper.showLanguageDialog(this, this::recreate);
+    }
 }

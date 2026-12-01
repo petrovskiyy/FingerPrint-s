@@ -1,3 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Fingerprint\'s</string>
+    <string name="app_name">Fingerprints</string>
+    <string name="language_title">Language</string>
+    <string name="lang_system">System default</string>
+    <string name="lang_en">English</string>
+    <string name="lang_ru">Russian</string>
+    <string name="scanner_optical">Optical scanner</string>
+    <string name="scanner_ultrasonic">Ultrasonic scanner</string>
+    <string name="service_enabled">Overlay service active</string>
+    <string name="service_disabled">Enable Accessibility service</string>
 </resources>
