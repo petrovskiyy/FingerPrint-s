@@ -50,10 +50,11 @@ After installing via ADB, enable or restart Fingerprint's in Settings -> Accessi
 
 The built APK is output to app\build\outputs\apk\debug\app-debug.apk.
 
-## Known Issues
+## Known Issues & Status
 
-* **Any-touch lockscreen trigger:** Tapping anywhere on the lockscreen currently triggers the animation.
+* Active testing build (0.1.1-wip): lockscreen touch/unlock trigger timing and animation behavior may still have bugs depending on lockscreen state and device configuration.
 
-## Release Notes (v0.1.0)
+## Release Notes
 
-First release (v0.1.0) with optical and ultrasonic unlock animations, face/PIN/password/camera filtering, and visual customization.
+* **v0.1.1-wip:** Added System / English / Russian language switcher (LocaleManager, LanguagePickerHelper) and UI translations.
+* **v0.1.0:** First release with optical and ultrasonic unlock animations, face/PIN/password/camera filtering, and visual customization.
