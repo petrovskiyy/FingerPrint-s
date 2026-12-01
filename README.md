@@ -1,5 +1,7 @@
 # Fingerprint's
 
+[English](README.md) | [Русский](README.ru.md) | [Español](README.es.md)
+
 Custom fingerprint unlock overlay and unlock animation engine for Android built with AccessibilityService and a custom View renderer (LiquidDropView).
 
 ## How It Works
